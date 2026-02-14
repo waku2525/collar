@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アンロックカラーセラピー：人生再起動診断</title>
+    <style>
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            line-height: 1.6;
+            color: #444;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f6f2;
+        }
+        h1 {
+            text-align: center;
+            color: #d4a373;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .input-group {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #7f5539;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #d4a373;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #bc8a5f;
+        }
+        #result {
+            display: none;
+            margin-top: 30px;
+            animation: fadeIn 0.8s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .result-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 8px solid #d4a373;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .info-label {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 5px;
+        }
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #588157;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #7f5539;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .section-content {
+            background: #fdfaf7;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px dashed #d4a373;
+        }
+        .line-banner {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e9f5db;
+            border-radius: 15px;
+            text-align: center;
+        }
+        .line-banner strong { color: #386641; }
+        .line-button {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #06C755;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>人生を書き換える<br>アンロックカラー診断</h1>
+
+<div class="input-group">
+    <label>生年月日</label>
+    <input type="date" id="birthDate" required>
+    
+    <label>診断したい月</label>
+    <select id="targetMonth">
+        <option value="current">今月</option>
+        <option value="1">1月</option><option value="2">2月</option>
+        <option value="3">3月</option><option value="4">4月</option>
+        <option value="5">5月</option><option value="6">6月</option>
+        <option value="7">7月</option><option value="8">8月</option>
+        <option value="9">9月</option><option value="10">10月</option>
+        <option value="11">11月</option><option value="12">12月</option>
+    </select>
+    
+    <button onclick="calculateUnlock()">扉を開く</button>
+</div>
+
+<div id="result">
+    <div class="result-card">
+        <div class="info-label">アンロックHAPPYナンバー＆カラー</div>
+        <div id="resColor" class="info-value"></div>
+
+        <div class="section-title">🗝 今日の蓋（心のブロック）</div>
+        <div id="resLid" class="section-content"></div>
+
+        <div class="section-title">🔑 今日一日の鍵（気づき）</div>
+        <div id="resKey" class="section-content"></div>
+
+        <div class="section-title">✨ 幸せの先取りアクション</div>
+        <div id="resAction" class="section-content"></div>
+    </div>
+
+    <div class="line-banner">
+        <p><strong>「今の自分を縛る『蓋』に気づけば、人生の扉はもう半分開いています」</strong></p>
+        <p style="font-size: 0.9rem;">誰かのために生きてきたあなたが、今度は自分の人生をアンロックし、経済的・精神的に自立するための鍵を受け取りませんか？</p>
+        <a href="#" class="line-button">公式LINEで鍵を受け取る</a>
+    </div>
+</div>
+
+<script>
+const bottleData = {
+    1: { color: "ブルー＆ディープマジェンタ", lid: "「私がやるしかない」という孤独な責任感", key: "誰かに委ねることは、新しい循環を生むための第一歩です。", action: "【首を温める】荷物を下ろした瞬間の「軽さ」を深呼吸で味わって。" },
+    2: { color: "ブルー", lid: "「波風を立てたくない」という沈黙の我慢", key: "静かな平和は、まずあなた自身の心が満たされることから始まります。", action: "【喉を潤す】すべて円満に解決した後の「静かな解放感」で微笑んで。" },
+    3: { color: "ブルー＆グリーン", lid: "「自分を後回しにする」という献身の癖", key: "あなたが自分の喜びを表現することが、周囲への希望の光になります。", action: "【胸を開く】望む仕事で感謝されている「誇らしさ」を胸に充満させて。" },
+    4: { color: "イエロー＆ゴールド＆ゴールデンイエロー", lid: "「自分には価値がない」という無意識の否定", key: "これまでの苦労はすべて、あなただけの「黄金の知恵」に変わります。", action: "【芯を整える】自信に満ちた自分を想像し「私は私」と唱えて。" },
+    5: { color: "イエロー＆レッド＆オレンジ", lid: "「変わるのが怖い」という現状への執着", key: "手放すことで、新しい豊かさが入るスペースが生まれます。", action: "【新しい風】自由になった未来の「足取りの軽さ」を今、体験して。" },
+    6: { color: "レッド", lid: "「もう若くないから」という情熱への蓋", key: "経験を重ねた今だからこそ、動かせる現実と深い愛があります。", action: "【大地の力】理想の人生へ確実に歩んでいる感覚を、足裏で実感して。" },
+    7: { color: "イエロー＆グリーン＆オリーヴグリーン", lid: "「自分を責める」という心のトゲ", key: "自分に優しくすることが、自立への一番の近道です。", action: "【空間の確保】制限のない「自由な未来」を体いっぱいに吸い込んで。" },
+    8: { color: "イエロー＆ブルー＆グリーン", lid: "「感情を殺している」という防衛", key: "感情を認めた時、真のバランスと強さが戻ってきます。", action: "【静寂の体験】「すべてが整った」という安心感の中で眠りについて。" },
+    9: { color: "ターコイズ＆グリーン＆ディープターコイズ", lid: "「正解を探しすぎる」という迷い", key: "答えは外にはありません。あなたの違和感こそが道標です。", action: "【直感のクリア】やりたいことを書く時の「高揚感」を今、先取りして。" },
+    10: { color: "グリーン", lid: "「運命に翻弄されている」という感覚", key: "あなたは自分の人生の主役。今、幸運のサイクルが回り始めました。", action: "【変化に乗る】鏡の自分に「準備はできた」と声をかけ、背筋を伸ばして。" },
+    11: { color: "ペールピンク", lid: "「愛される条件」を探す不安", key: "あなたはそのままで、愛され、豊かになる価値があります。", action: "【自分を慈しむ】手のひらの温もりを肌に伝え、愛に満ちた未来を体感して。" },
+    12: { color: "ペールブルー", lid: "「こうあるべき」という固執", key: "視点を変えれば、今の悩みは成功へのヒントに変わります。", action: "【耳をほぐす】静寂の中で「望む未来からの声」を聴く時間を取って。" },
+    13: { color: "ペールグリーン", lid: "「過去の痛み」への囚われ", key: "過去を脱ぎ捨てれば、清らかな新しい人生が始まります。", action: "【空間を浄化】窓を開け、新しい仕事が舞い込む「清々しさ」を味わって。" },
+    14: { color: "ペールゴールド", lid: "「混乱と焦り」というノイズ", key: "立ち止まる勇気が、明晰な判断と知恵をもたらします。", action: "【水を飲む】体内の淀みが消え、思考がクリアに透き通る感覚を楽しんで。" },
+    15: { color: "ペールバイオレット", lid: "「誰かのせい」という依存", key: "自分の人生のハンドルを握る時、真の力が湧き出します。", action: "【頭をゆるめる】誰にも縛られない「圧倒的な自由」を想像してリラックス。" },
+    16: { color: "バイオレット", lid: "「崩れること」への恐怖", key: "崩壊は、より素晴らしいものを建てるための更地作りです。", action: "【目を休める】霧が晴れ、最高の景色が見えた時の「驚きと喜び」を先取り。" },
+    17: { color: "グリーン＆バイオレット＆ダークグリーン", lid: "「目立ってはいけない」という抑制", key: "あなたの才能を分かち合うことは、世界の喜びになります。", action: "【指先のケア】自分の才能が形になり、誰かを幸せにしている実感を指先に。" },
+    18: { color: "イエロー＆バイオレット＆ディープイエロー", lid: "「目に見えるもの」への偏り", key: "直感が、あなたを最短距離で自立（仕事）へ導きます。", action: "【月光浴】深い安らぎの中で「すべてはうまくいっている」確信を味わって。" },
+    19: { color: "レッド＆バイオレット＆マジェンタ", lid: "「生活のための仕事」という重圧", key: "あなたの「好き」を仕事にする情熱を、自分に許可して。", action: "【口角を上げる】好きな仕事で輝き、活気あふれる自分を鏡の中で予見して。" },
+    20: { color: "ブルー＆ピンク＆ペールバイオレット", lid: "「終わったこと」への後悔", key: "すべては今日から。新しい使命があなたを待っています。", action: "【全身を包む】新しい服を着た時のように、輝く未来を丸ごと抱きしめて。" }
+};
+
+function sumDigits(num) {
+    while (num > 20) {
+        num = String(num).split('').reduce((acc, d) => acc + parseInt(d), 0);
+    }
+    return num;
+}
+
+function calculateUnlock() {
+    const birthStr = document.getElementById('birthDate').value;
+    if (!birthStr) return alert("生年月日を入力してください");
+
+    const birth = new Date(birthStr);
+    const y = birth.getFullYear(), m = birth.getMonth() + 1, d = birth.getDate();
+    
+    // バース計算 (例: 1+9+7+1+2+1+7)
+    let birthSum = String(y).split('').concat(String(m).split('')).concat(String(d).split(''))
+                   .reduce((acc, n) => acc + parseInt(n), 0);
+    let birthNum = sumDigits(birthSum);
+
+    // イヤー計算 (2026年固定 + 誕生月日)
+    let yearSum = 2 + 0 + 2 + 6 + m + d;
+    let yearNum = sumDigits(yearSum);
+
+    // マンスリー計算
+    const targetMonthSelect = document.getElementById('targetMonth').value;
+    const currentMonth = targetMonthSelect === 'current' ? new Date().getMonth() + 1 : parseInt(targetMonthSelect);
+    let monthlyNum = sumDigits(yearNum + currentMonth);
+
+    // デイリー計算 (今日のナンバー)
+    const today = new Date().getDate();
+    let dailyNum = sumDigits(yearNum + currentMonth + today);
+
+    // 結果表示
+    const data = bottleData[dailyNum];
+    document.getElementById('resColor').innerText = `№${dailyNum} ${data.color}`;
+    document.getElementById('resLid').innerText = data.lid;
+    document.getElementById('resKey').innerText = data.key;
+    document.getElementById('resAction').innerText = data.action;
+    
+    document.getElementById('result').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('result').offsetTop, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
